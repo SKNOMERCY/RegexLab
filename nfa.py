@@ -1,10 +1,11 @@
 start_state = 0
-states = {0, 1, 2}
-accept_state = {2}
+states = {0, 1, 2, 3, 4}
+accept_state = {3, 4}
 
 transitions = {
-    (0, "a") : {1},
-    (1, "a") : {2}
+    (0, "a") : {1, 2},
+    (1, "b") : {3},
+    (2, "c") : {4}
 }
 
 def move(current_state, symbol):
@@ -19,6 +20,7 @@ def move(current_state, symbol):
 def simulate():
     alphabets = input("Enter the String: ")
     current_state = {start_state}
+
 
     for symbol in alphabets:
         current_state = move(current_state, symbol)
