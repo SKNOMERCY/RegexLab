@@ -1,11 +1,11 @@
 start_state = 0
-states = {0, 1, 2, 3, 4}
-accept_state = {3, 4}
+states = {0, 1, 2, 3}
+accept_state = {3}
 
 transitions = {
-    (0, "ε") : {1, 2},
-    (1, "ε") : {3},
-    (2, "ε") : {4}
+    (0, "a") : {1},
+    (1, "ε") : {2},
+    (2, "b") : {3}
 }
 
 def epsilon_closure(states):
@@ -26,12 +26,9 @@ def epsilon_closure(states):
         visited_set.add(current)
         if (current, "ε") in transitions:
             closure_set = closure_set.union(transitions[(current, "ε")])
-            if transitions[(current, "ε")] not in visited_set:
-                unvisited_set = unvisited_set.union(transitions[(current, "ε")])
+            unvisited_set = unvisited_set.union(transitions[(current, "ε")].difference(visited_set))
 
     return closure_set
-
-print(epsilon_closure({0, 1}))
 
 def move(current_state, symbol):
     next_state = set()
@@ -44,10 +41,11 @@ def move(current_state, symbol):
 
 def simulate():
     alphabets = input("Enter the String: ")
-    current_state = {start_state}
+    current_state = epsilon_closure({start_state})
 
     for symbol in alphabets:
         current_state = move(current_state, symbol)
+        current_state = epsilon_closure(current_state)
 
     print("Current State:", current_state)
 
@@ -59,6 +57,7 @@ def simulate():
 
 Result = simulate()
 
+print("E-Closure of Start State:",epsilon_closure({start_state}))
 print("States:", states)
 print("Start state:", start_state)
 print("Accept State:", accept_state)
